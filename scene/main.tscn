@@ -14,3 +14,9 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 columns = 10
+
+[node name="background" type="ColorRect" parent="." unique_id=1598211471]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 648.0
+color = Color(0.17103916, 0.17103916, 0.17103916, 1)
