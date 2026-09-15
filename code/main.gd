@@ -6,7 +6,7 @@ const MINE_COUNT = 15
 
 var tiles: Array = []
 
-@onready var grid: GridContainer = $GridContainer
+@onready var grid: GridContainer = $grid
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
