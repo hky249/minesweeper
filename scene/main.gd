@@ -2,6 +2,7 @@ extends Control
 
 const GRID_SIZE = 10
 const TILE_SCENE = preload("res://scene/tile.tscn")
+const MINE_COUNT = 15
 
 var tiles: Array = []
 
@@ -10,6 +11,7 @@ var tiles: Array = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_init_grid()
+	_place_mines()
 	_connect_signals()
 
 func _init_grid():
@@ -25,3 +27,15 @@ func _connect_signals():
 
 func _on_tile_clicked(tile: Control):
 	tile.reveal()
+
+func _place_mines():
+	var placed_mine = 0
+	
+	var rng = RandomNumberGenerator.new()
+	rng.randomize()
+	
+	while placed_mine < MINE_COUNT:
+		var random_index = rng.randi_range(0, len(tiles) - 1)
+		if (!tiles[random_index].is_mine):
+			tiles[random_index].is_mine = true
+			placed_mine += 1
