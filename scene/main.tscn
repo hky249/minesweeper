@@ -1,26 +1,85 @@
 [gd_scene format=3 uid="uid://cwfwis7ps7ai3"]
 
 [ext_resource type="Script" uid="uid://bwoqv3ek70mkm" path="res://code/main.gd" id="1_itxqv"]
+[ext_resource type="Script" uid="uid://clh8bsoxfbutl" path="res://code/ui_container.gd" id="2_v0l8b"]
+[ext_resource type="Texture2D" path="res://assets/icons/flag.svg" id="3_flag"]
 
 [node name="main" type="Control" unique_id=247859897]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_itxqv")
-
-[node name="grid" type="GridContainer" parent="." unique_id=1015375631]
-layout_mode = 0
-offset_left = 100.0
-offset_top = 300.0
-offset_right = 140.0
-offset_bottom = 340.0
-columns = 10
 
 [node name="background" type="ColorRect" parent="." unique_id=1598211471]
 z_index = -1
-layout_mode = 0
-offset_right = 719.0
-offset_bottom = 1083.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-color = Color(0.17103916, 0.17103916, 0.17103916, 1)
+color = Color(0.0862745, 0.101961, 0.129412, 1)
+
+[node name="UIContainer" type="SubViewportContainer" parent="." unique_id=1122229272]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 200.0
+grow_horizontal = 2
+script = ExtResource("2_v0l8b")
+
+[node name="UI" type="SubViewport" parent="UIContainer" unique_id=2062203427]
+transparent_bg = true
+size = Vector2i(720, 200)
+
+[node name="MineIcon" type="TextureRect" parent="UIContainer/UI" unique_id=1947308216]
+offset_left = 103.0
+offset_top = 90.0
+offset_right = 147.0
+offset_bottom = 134.0
+mouse_filter = 2
+texture = ExtResource("3_flag")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MineCount" type="Label" parent="UIContainer/UI" unique_id=1156974394]
+offset_left = 155.0
+offset_top = 76.0
+offset_right = 283.0
+offset_bottom = 147.09375
+theme_override_font_sizes/font_size = 50
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Label" parent="UIContainer/UI" unique_id=694349817]
+offset_left = 465.0
+offset_top = 75.0
+offset_right = 593.0
+offset_bottom = 146.09375
+theme_override_font_sizes/font_size = 50
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BoardCenter" type="CenterContainer" parent="." unique_id=2039481725]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BoardFrame" type="PanelContainer" parent="BoardCenter" unique_id=1827364509]
+layout_mode = 2
+
+[node name="grid" type="GridContainer" parent="BoardCenter/BoardFrame" unique_id=1015375631]
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 10
