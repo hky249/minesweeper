@@ -29,6 +29,10 @@ const MINE_ICON := Color("f6e7c1")
 const WRONG_FLAG := Color("ff6b6b")
 
 # HUD
+const HUD_PANEL := Color("1f2530")
+const HUD_PANEL_BORDER := Color("2c3542")
+const HUD_RADIUS := 14
+const HUD_PADDING := 14
 const HUD_TEXT := Color("e6eaf0")
 const HUD_MUTED := Color("8a93a6")
 

@@ -9,20 +9,21 @@ var mine_remain: int = MINE_COUNT
 var game_over: bool = false
 var first_click: bool = true
 
-@onready var grid: GridContainer = $BoardCenter/BoardFrame/grid
-@onready var UI: SubViewportContainer = $UIContainer
+@onready var grid: GridContainer = $VBoxContainer/BoardCenter/BoardFrame/grid
+@onready var UI: PanelContainer = $VBoxContainer/HUDMargin/HUDCenter/HUD
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_apply_theme()
 	_init_grid()
 	_connect_signals()
+	UI._change_mine_count(mine_remain)
 
 func _apply_theme() -> void:
 	$background.color = Palette.BACKGROUND
 	var frame := Palette.rounded_box(Palette.BOARD_FRAME, Palette.BOARD_FRAME_BORDER, Palette.BOARD_RADIUS)
 	frame.set_content_margin_all(Palette.BOARD_PADDING)
-	$BoardCenter/BoardFrame.add_theme_stylebox_override("panel", frame)
+	$VBoxContainer/BoardCenter/BoardFrame.add_theme_stylebox_override("panel", frame)
 
 func _init_grid():
 	for i in range(GRID_SIZE):

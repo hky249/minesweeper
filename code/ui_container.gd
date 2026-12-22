@@ -1,19 +1,22 @@
-extends SubViewportContainer
+extends PanelContainer
 
 var started: bool = false
 var elapsed_time: float = 0
 
-@onready var timer: Label = $UI/Timer
-@onready var MineCount: Label = $UI/MineCount
-@onready var MineIcon: TextureRect = $UI/MineIcon
+@onready var timer: Label = $HBoxContainer/Timer
+@onready var MineCount: Label = $HBoxContainer/MineCount
+@onready var MineIcon: TextureRect = $HBoxContainer/MineIcon
 
 func _ready() -> void:
+	var panel := Palette.rounded_box(Palette.HUD_PANEL, Palette.HUD_PANEL_BORDER, Palette.HUD_RADIUS)
+	panel.set_content_margin_all(Palette.HUD_PADDING)
+	add_theme_stylebox_override("panel", panel)
 	timer.add_theme_color_override("font_color", Palette.HUD_TEXT)
 	MineCount.add_theme_color_override("font_color", Palette.HUD_TEXT)
-	MineIcon.modulate = Palette.FLAG
+	MineIcon.modulate = Palette.MINE_ICON
 
 func _change_mine_count(count: int):
-	MineCount.text = str(count).pad_zeros(2)
+	MineCount.text = str(max(count, 0)).pad_zeros(3)
 
 func _start_timer(start: bool):
 	elapsed_time = 0

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bwoqv3ek70mkm" path="res://code/main.gd" id="1_itxqv"]
 [ext_resource type="Script" uid="uid://clh8bsoxfbutl" path="res://code/ui_container.gd" id="2_v0l8b"]
-[ext_resource type="Texture2D" path="res://assets/icons/flag.svg" id="3_flag"]
+[ext_resource type="Texture2D" uid="uid://cf3an3eprwx6r" path="res://assets/icons/mine.svg" id="3_wp4xf"]
 
 [node name="main" type="Control" unique_id=247859897]
 layout_mode = 3
@@ -24,61 +24,68 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.0862745, 0.101961, 0.129412, 1)
 
-[node name="UIContainer" type="SubViewportContainer" parent="." unique_id=1122229272]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 200.0
-grow_horizontal = 2
-script = ExtResource("2_v0l8b")
-
-[node name="UI" type="SubViewport" parent="UIContainer" unique_id=2062203427]
-transparent_bg = true
-size = Vector2i(720, 200)
-
-[node name="MineIcon" type="TextureRect" parent="UIContainer/UI" unique_id=1947308216]
-offset_left = 103.0
-offset_top = 90.0
-offset_right = 147.0
-offset_bottom = 134.0
-mouse_filter = 2
-texture = ExtResource("3_flag")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MineCount" type="Label" parent="UIContainer/UI" unique_id=1156974394]
-offset_left = 155.0
-offset_top = 76.0
-offset_right = 283.0
-offset_bottom = 147.09375
-theme_override_font_sizes/font_size = 50
-text = "15"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Timer" type="Label" parent="UIContainer/UI" unique_id=694349817]
-offset_left = 465.0
-offset_top = 75.0
-offset_right = 593.0
-offset_bottom = 146.09375
-theme_override_font_sizes/font_size = 50
-text = "00:00"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BoardCenter" type="CenterContainer" parent="." unique_id=2039481725]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1345854253]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 200.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 0
 
-[node name="BoardFrame" type="PanelContainer" parent="BoardCenter" unique_id=1827364509]
+[node name="HUDMargin" type="MarginContainer" parent="VBoxContainer" unique_id=1683349217]
+layout_mode = 2
+theme_override_constants/margin_top = 24
+
+[node name="HUDCenter" type="CenterContainer" parent="VBoxContainer/HUDMargin" unique_id=1472583691]
 layout_mode = 2
 
-[node name="grid" type="GridContainer" parent="BoardCenter/BoardFrame" unique_id=1015375631]
+[node name="HUD" type="PanelContainer" parent="VBoxContainer/HUDMargin/HUDCenter" unique_id=1099568307]
+custom_minimum_size = Vector2(660, 0)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_v0l8b")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HUDMargin/HUDCenter/HUD" unique_id=526525939]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MineIcon" type="TextureRect" parent="VBoxContainer/HUDMargin/HUDCenter/HUD/HBoxContainer" unique_id=1929097551]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_wp4xf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MineCount" type="Label" parent="VBoxContainer/HUDMargin/HUDCenter/HUD/HBoxContainer" unique_id=329954627]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "015"
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="VBoxContainer/HUDMargin/HUDCenter/HUD/HBoxContainer" unique_id=1953991182]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Timer" type="Label" parent="VBoxContainer/HUDMargin/HUDCenter/HUD/HBoxContainer" unique_id=631813082]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "00:00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BoardCenter" type="CenterContainer" parent="VBoxContainer" unique_id=2039481725]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BoardFrame" type="PanelContainer" parent="VBoxContainer/BoardCenter" unique_id=1827364509]
+layout_mode = 2
+
+[node name="grid" type="GridContainer" parent="VBoxContainer/BoardCenter/BoardFrame" unique_id=1015375631]
 layout_mode = 2
 theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
