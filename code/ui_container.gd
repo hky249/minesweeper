@@ -22,6 +22,9 @@ func _start_timer(start: bool):
 	elapsed_time = 0
 	started = start
 
+func elapsed_text() -> String:
+	return timer.text
+
 func _process(delta: float) -> void:
 	if started:
 		elapsed_time += delta

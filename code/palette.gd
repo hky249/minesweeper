@@ -22,8 +22,9 @@ const TILE_REVEALED := Color("252c37")
 const TILE_REVEALED_BORDER := Color("1c222b")
 const TILE_MINE := Color("c0392b")
 const TILE_MINE_BORDER := Color("8f2a20")
+const TILE_FLASH := Color("f6e7c1")
 
-# Icons (white source art, tinted with these through modulate)
+# Icons
 const FLAG := Color("e8b33a")
 const MINE_ICON := Color("f6e7c1")
 const WRONG_FLAG := Color("ff6b6b")
@@ -36,7 +37,16 @@ const HUD_PADDING := 14
 const HUD_TEXT := Color("e6eaf0")
 const HUD_MUTED := Color("8a93a6")
 
-# Numbers 1-8: classic hues retuned for a dark revealed tile.
+# overlay
+const OVERLAY_DIM := Color(0.043137, 0.054902, 0.078431, 0.72)
+const OVERLAY_CARD := Color("1f2530")
+const OVERLAY_CARD_BORDER := Color("2c3542")
+const OVERLAY_RADIUS := 18
+const OVERLAY_PADDING := 24
+const TITLE_WIN := Color("4cd07d")
+const TITLE_LOSE := Color("ff6b6b")
+
+# Numbers 1-8
 const NUMBER_COLORS := {
 	1: Color("4fa3ff"),
 	2: Color("4cd07d"),

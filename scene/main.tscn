@@ -90,3 +90,55 @@ layout_mode = 2
 theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
 columns = 10
+
+[node name="Overlay" type="Control" parent="." unique_id=1293847561]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Overlay" unique_id=1402938475]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.043137, 0.054902, 0.078431, 0.72)
+
+[node name="OverlayCenter" type="CenterContainer" parent="Overlay" unique_id=1518293047]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EndCard" type="PanelContainer" parent="Overlay/OverlayCenter" unique_id=1639204851]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+
+[node name="EndVBox" type="VBoxContainer" parent="Overlay/OverlayCenter/EndCard" unique_id=1748392015]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="EndTitle" type="Label" parent="Overlay/OverlayCenter/EndCard/EndVBox" unique_id=1857392041]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "You win!"
+horizontal_alignment = 1
+
+[node name="EndDetail" type="Label" parent="Overlay/OverlayCenter/EndCard/EndVBox" unique_id=1967483021]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Time 00:00"
+horizontal_alignment = 1
+
+[node name="AgainButton" type="Button" parent="Overlay/OverlayCenter/EndCard/EndVBox" unique_id=1075839204]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Play Again"
